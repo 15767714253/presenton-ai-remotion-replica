@@ -1,54 +1,115 @@
-# Remotion video
+# Presenton AI — Remotion Replica
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+![Preview](docs/preview.jpg)
 
-Welcome to your Remotion project!
+A code-only, 35-second motion design replica built with
+[Remotion](https://www.remotion.dev/). The piece recreates the pacing,
+typography, gradient accents, and scene transitions of an AI presentation
+product promo.
 
-## Commands
+## About this project
 
-**Install Dependencies**
+This is an independent visual recreation made for motion-design study and
+portfolio purposes. It is **not** affiliated with, endorsed by, or an official
+asset of Presenton AI. The Presenton name and related marks belong to their
+respective owners.
 
-```console
-npm i --loglevel=error
+The original reference recording is **not** included in this repository. Every
+frame is rendered from React and CSS in `src/`; no reference footage,
+screenshots, or proprietary product UI assets are shipped here.
+
+## Video specs
+
+- Composition: `PresentonAI`
+- Resolution: 1920 × 1080
+- Frame rate: 30 fps
+- Duration: 1054 frames (35.13 s)
+- Audio: original synthesized soundtrack, committed as
+  `public/audio/soundtrack.mp3`
+
+## Scenes
+
+| Start | Scene |
+| --- | --- |
+| 0.0 s | Typing intro |
+| 3.5 s | Presenton brand reveal |
+| 5.7 s | AI prompt card |
+| 9.8 s | Slide deck convergence |
+| 13.0 s | Local run / platform chips |
+| 17.5 s | Connect your provider |
+| 20.5 s | Model orbit |
+| 24.5 s | High fidelity exports |
+| 26.7 s | Export files |
+| 31.0 s | Open source AI end card |
+
+## Requirements
+
+- Node.js `^20.19.0`, `^22.13.0`, or `>=24`
+- npm
+- A local Chrome/Chromium installation for rendering
+
+## Install
+
+```bash
+npm ci
 ```
 
-**Start Preview**
+If you do not have a lockfile-friendly npm version, `npm install` also works.
 
-```console
+## Preview
+
+```bash
 npm run dev
 ```
 
-**Render video**
+Open the Remotion Studio URL printed in the terminal and select the
+`PresentonAI` composition.
 
-```console
-npx remotion render
+## Render
+
+```bash
+npx remotion render PresentonAI out/presenton-ai.mp4
 ```
 
-**Upgrade Remotion**
+Render a single still:
 
-```console
-npx remotion upgrade
+```bash
+npx remotion still PresentonAI out/still.png --frame=760
 ```
 
-## Docs
+Run type-checking and linting:
 
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
+```bash
+npm run lint
+```
 
-## Help
+## Project structure
 
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
+```text
+src/
+  Composition.tsx      scene timeline and soundtrack
+  Root.tsx             Remotion composition registration
+  scenes/              ten animated scenes
+  components/          shared background, button, cursor, and logo parts
+  lib/anim.ts          easing and interpolation helpers
+  theme.ts             palette, gradient, and type tokens
+public/audio/          original soundtrack
+scripts/               soundtrack generation script
+docs/                  README preview image
+```
 
-## Issues
+## Soundtrack
 
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
+The music is an original procedural composition generated with
+`scripts/generate-soundtrack.py` (Python + NumPy). It is intentionally simple:
+soft synth pads, a low pulse, and a handful of transition accents timed to the
+edit. No commercial track is used.
 
-## License
+## Rights and attribution
 
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+- Source code in this repository is provided as a demonstration of Remotion
+  animation techniques.
+- “Presenton”, “Presenton AI”, and any related branding remain the property of
+  their respective owners.
+- This repository does not grant any rights to third-party trademarks, product
+  UI, or the original reference video.

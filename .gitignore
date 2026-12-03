@@ -5,3 +5,9 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Ignore audio drafts; the final soundtrack is committed as MP3.
+public/audio/*.wav
+
+# Local debug output
+debug.log
